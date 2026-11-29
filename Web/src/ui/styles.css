@@ -19,6 +19,8 @@
 
 * {
   -webkit-tap-highlight-color: transparent;
+  /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch in Safari lo blocca main.ts. */
+  touch-action: manipulation;
 }
 
 /* blocco selezione (incluso iOS) */
@@ -666,4 +668,10 @@ canvas {
   to {
     opacity: 0.9;
   }
+}
+
+/* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. */
+#game-wrapper,
+#game-wrapper * {
+  touch-action: none;
 }
