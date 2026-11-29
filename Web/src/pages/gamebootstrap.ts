@@ -12,6 +12,7 @@ let app: Application | null = null;
 let gameContainer: HTMLDivElement | null = null;
 let orientationOverlay: HTMLDivElement | null = null;
 let resizeObserver: ResizeObserver | null = null;
+let currentGame: Game | null = null;
 
 export async function initGame(container: HTMLElement) {
   if (app) {
@@ -75,6 +76,7 @@ export async function initGame(container: HTMLElement) {
       SoundManagerInstance.playMenuSoundTrack();
       router.navigate("/gameover");
     });
+    currentGame = game;
     SoundManagerInstance.playGameSoundTrack();
 
     app.ticker.add((time) => {
@@ -123,6 +125,8 @@ export function destroyGame() {
     return;
   }
 
+  currentGame?.destroy();
+  currentGame = null;
   resizeObserver?.disconnect();
   resizeObserver = null;
   try {

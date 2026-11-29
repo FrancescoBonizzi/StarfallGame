@@ -187,6 +187,10 @@ class Game {
       this._onGameOver();
     }
   }
+
+  destroy() {
+    this._controller.dispose();
+  }
 }
 
 export default Game;
