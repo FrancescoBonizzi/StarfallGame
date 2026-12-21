@@ -10,16 +10,16 @@ import IHasCollisionRectangle from "../IHasCollisionRectangle.ts";
 import Numbers from "../services/Numbers.ts";
 import Camera from "../world/Camera.ts";
 
-// Oscillation speed for scale breathing (matches C# _scalingSpeed = 2.5)
+// Oscillation speed for scale breathing
 const SCALE_SPEED = 2.5;
 
-// Ground glow fixed Y in world coords (C# viewport.VirtualHeight - 31 = 449 → TS = 449 - 480 = -31)
+// Ground glow fixed Y in world coords: 31px above the bottom of the screen
 const GROUND_GLOW_Y = -31;
 
 // Game height for alpha fade calculation
 const GAME_H = 480;
 
-// Fade duration after takeMe() in milliseconds (C# FadeObject 200ms)
+// Fade duration after takeMe() in milliseconds
 const FADE_DURATION_MS = 200;
 
 abstract class Gem implements IHasCollisionRectangle {
@@ -62,7 +62,7 @@ abstract class Gem implements IHasCollisionRectangle {
     this._sprite.play();
     camera.addToWorld(this._sprite);
 
-    // Ground glow: origin (0,0) matches C# Vector2.Zero origin
+    // Ground glow: anchored at its top-left corner
     this._groundGlow = new Sprite(groundGlowTexture);
     this._groundGlow.x = this._worldX - 62;
     this._groundGlow.y = GROUND_GLOW_Y;
@@ -73,7 +73,7 @@ abstract class Gem implements IHasCollisionRectangle {
 
   get collisionRectangle(): Rectangle {
     if (this._isTaken) return new Rectangle(0, 0, 0, 0);
-    // Use unscaled frame dimensions (matches C# which passes CurrentFrameWidth/Height)
+    // Use unscaled frame dimensions, so the hitbox doesn't follow the breathing
     const w = this._sprite.texture.width;
     const h = this._sprite.texture.height;
     return new Rectangle(this._worldX - w / 2, this._worldY - h / 2, w, h);
@@ -134,7 +134,7 @@ abstract class Gem implements IHasCollisionRectangle {
 
     this.updatePosition(dt);
 
-    // Scale oscillation (matches C# Numbers.GenerateDeltaOverTimeSin)
+    // Scale oscillation
     const scaleT = (this._elapsedMs / 1000) * SCALE_SPEED;
     const s = Numbers.generateDeltaOverTimeSin(
       scaleT,

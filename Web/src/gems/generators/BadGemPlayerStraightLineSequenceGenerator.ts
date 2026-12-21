@@ -5,7 +5,7 @@ import BadGem from "../BadGem.ts";
 import { createBadGem } from "../GemFactory.ts";
 import IBadGemBatchGenerator from "./IBadGemBatchGenerator.ts";
 
-// Game height for C# → TS Y conversion (tsWorldY = csharpY - GAME_H)
+// Game height, to convert a screen Y (0 = top) to a world Y (0 = bottom): worldY = screenY - GAME_H
 const GAME_H = 480;
 
 class BadGemPlayerStraightLineSequenceGenerator implements IBadGemBatchGenerator {

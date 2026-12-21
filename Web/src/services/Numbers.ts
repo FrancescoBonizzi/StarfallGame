@@ -68,7 +68,7 @@ export default {
 
   /**
    * Maps Math.sin(x) from [-1,1] to [min,max].
-   * Used for gem scale and floating oscillations (ported from C# Numbers.GenerateDeltaOverTimeSin).
+   * Used for gem scale and floating oscillations.
    */
   generateDeltaOverTimeSin: (x: number, min: number, max: number): number =>
     min + ((Math.sin(x) + 1) / 2) * (max - min),

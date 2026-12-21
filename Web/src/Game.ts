@@ -18,8 +18,8 @@ const GAME_W = 800;
 const HUD_Y = 458; // ≈ player feet screen_y
 
 // Parallax scroll speeds for TilingSprite UV-offset (TS convention).
-// Formula: TS_speed = 1 + C#_speed_with_multiplier
-// C# multiplier = 1.5; C# speeds: layer6=-0.6, layer5=-0.5, layer4=-0.2,
+// Formula: scrollSpeed = 1 + layerSpeed * 1.5
+// Layer speeds: layer6=-0.6, layer5=-0.5, layer4=-0.2,
 //   layer3=0.0, layer2=0.3, layer1=0.8, layer0=1.0
 // [backgrounds array index, TS scrollSpeed]
 const LAYER_DEFS: [number, number][] = [
@@ -55,7 +55,7 @@ class Game {
   private _gameOverTriggered = false;
   private _gameOverNavigated = false;
 
-  // Difficulty ramp: every 20s, max 4 times (C# _aumentoDifficoltaInterval)
+  // Difficulty ramp: every 20s, max 4 times
   private _difficultyStep = 0;
   private _difficultyElapsedMs = 0;
 
@@ -137,7 +137,7 @@ class Game {
     // Gems: update batches + collision detection
     this._gemsManager.update(time);
 
-    // Difficulty ramp: every 20 seconds, max 4 times (C# _aumentoDifficoltaInterval)
+    // Difficulty ramp: every 20 seconds, max 4 times
     if (!this._player.isDead && this._difficultyStep < 4) {
       this._difficultyElapsedMs += time.elapsedMS;
       if (this._difficultyElapsedMs >= 20_000) {

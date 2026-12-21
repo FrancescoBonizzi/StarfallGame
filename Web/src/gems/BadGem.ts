@@ -28,7 +28,7 @@ class BadGem extends Gem {
     return 2.0;
   }
 
-  // Identity function — slow linear drift (matches C# deltaYFunctionOverTime = x => x)
+  // Identity function — slow linear drift
   protected override computeFloatingOffsetY(t: number): number {
     return t;
   }

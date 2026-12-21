@@ -5,7 +5,7 @@ import Camera from "../world/Camera.ts";
 import BadGem from "./BadGem.ts";
 import GoodGem from "./GoodGem.ts";
 
-// Default floating speed (matches C# GoodGemFactory/BadGemFactory defaults)
+// Default floating speed
 const DEFAULT_FLOATING_SPEED = 2;
 
 /**

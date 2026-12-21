@@ -16,10 +16,10 @@ import GoodGemStaticYGridGenerator from "./generators/GoodGemStaticYGridGenerato
 import IBadGemBatchGenerator from "./generators/IBadGemBatchGenerator.ts";
 import IGoodGemBatchGenerator from "./generators/IGoodGemBatchGenerator.ts";
 
-// C# popup durations and colors
+// Popup durations and colors
 const GEM_POPUP_DURATION_MS = 1000;
 const RECORD_POPUP_DURATION_MS = 2000;
-const RECORD_COLOR = 0xffea00; // yellow (C# Color(255,234,0))
+const RECORD_COLOR = 0xffea00; // yellow
 
 class GemsManager {
   private readonly _camera: Camera;
@@ -38,9 +38,9 @@ class GemsManager {
   private _currentGoodGenIndex = 0;
   private _currentBadGenIndex = 0;
 
-  // Good gems spawn every 1s when the previous batch is exhausted (C# TimeSpan.FromSeconds(1))
+  // Good gems spawn every 1s when the previous batch is exhausted
   private _goodGenIntervalMs = 1000;
-  // Bad gems spawn every 4s; decreases by 1s per difficulty step (C# TimeSpan.FromSeconds(4))
+  // Bad gems spawn every 4s; decreases by 1s per difficulty step
   private _badGenIntervalMs = 4000;
 
   private _goodGenElapsedMs = 0;
@@ -67,7 +67,7 @@ class GemsManager {
     this._soundManager = soundManager;
     this._lastGlowRecord = ScoreRepository.getScore("glows", "record");
 
-    // 7 good gem generators — cycled round-robin (matches C# GemsManager sequence)
+    // 7 good gem generators — cycled round-robin
     this._goodGenerators = [
       new GoodGemStaticYGridGenerator(camera, assets, player, 50, 4, 1),
       new GoodGemScaleGenerator(camera, assets, player),
@@ -128,7 +128,7 @@ class GemsManager {
         this._soundManager.playTakeGem();
         this._totalGlows++;
 
-        // Popup: show current gem count at gem centre (C# PlayerGemsInteractor)
+        // Popup: show current gem count at gem centre
         const gemCenter = new Point(gem.x, gem.y);
         this._popupTexts.push(
           new PopupText(
