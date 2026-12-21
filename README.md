@@ -30,9 +30,9 @@ Ti ritrovi in una selva oscura in cerca della via per risalire verso casa. Sei p
 
 ## Tecnologie
 
-La versione web, quella pubblicata, è in [`Web/`](Web): [TypeScript](https://www.typescriptlang.org), [PixiJS 8](https://pixijs.com) per la grafica, [Howler.js](https://howlerjs.com) per l'audio, [Navigo](https://github.com/krasimir/navigo) per le pagine, [Vite](https://vite.dev) per la build.
+Il gioco è in [`Web/`](Web): [TypeScript](https://www.typescriptlang.org), [PixiJS 8](https://pixijs.com) per la grafica, [Howler.js](https://howlerjs.com) per l'audio, [Navigo](https://github.com/krasimir/navigo) per le pagine, [Vite](https://vite.dev) per la build.
 
-La cartella [`CSharp/`](CSharp) contiene la versione originale in C# con [MonoGame](https://github.com/MonoGame) e [FbonizziMonoGame](https://github.com/FrancescoBonizzi/FbonizziMonoGame), pubblicata a suo tempo sugli store Android e Windows; le animazioni sono state create con [Spriter](https://brashmonkey.com/spriter-pro/). Resta come archivio storico e non è più mantenuta.
+La versione originale, in C# con [MonoGame](https://github.com/MonoGame) e [FbonizziMonoGame](https://github.com/FrancescoBonizzi/FbonizziMonoGame), pubblicata a suo tempo sugli store Android e Windows, non è più in questo ramo: il suo codice completo, con gli originali di musica e grafica, è nel tag [`csharp-finale`](https://github.com/FrancescoBonizzi/StarfallGame/tree/csharp-finale/CSharp). Le animazioni sono state create con [Spriter](https://brashmonkey.com/spriter-pro/).
 
 ## Avviarlo in locale
 
@@ -53,7 +53,7 @@ Il gioco risponde su `http://localhost:5173/starfall-play/`: il percorso coincid
 
 ## Licenza
 
-Codice, grafica e audio sono rilasciati sotto [licenza MIT](LICENSE). I font di terze parti restano sotto le loro licenze: l'elenco è in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+Codice, grafica e audio sono rilasciati sotto [licenza MIT](LICENSE). Il font Patrick Hand SC resta sotto la sua licenza, riportata in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 Il repository è archiviato: il gioco è concluso e non riceve più sviluppo.
 
