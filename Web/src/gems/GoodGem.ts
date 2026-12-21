@@ -4,10 +4,10 @@ import Numbers from "../services/Numbers.ts";
 import Camera from "../world/Camera.ts";
 import Gem from "./Gem.ts";
 
-// Squared distance threshold for attraction trigger (C# 100*100)
+// Squared distance threshold for attraction trigger
 const ATTRACT_DIST_SQ = 100 * 100;
 
-// Lerp rate toward player per frame (matches C# MathHelper.Lerp t=0.1)
+// Lerp rate toward player per frame
 const ATTRACT_LERP = 0.1;
 
 class GoodGem extends Gem {
@@ -41,7 +41,7 @@ class GoodGem extends Gem {
     return 1.1;
   }
 
-  // Sinusoidal oscillation ±100px (matches C# deltaYFunctionOverTime = Numbers.GenerateDeltaOverTimeSin(x, -100, 100))
+  // Sinusoidal oscillation ±100px
   protected override computeFloatingOffsetY(t: number): number {
     return Numbers.generateDeltaOverTimeSin(t, -100, 100);
   }

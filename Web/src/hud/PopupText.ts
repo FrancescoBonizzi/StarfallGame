@@ -2,7 +2,7 @@ import { ColorSource, Point, Text, Ticker } from "pixi.js";
 import StarfallAssets from "../assets/StarfallAssets.ts";
 import Camera from "../world/Camera.ts";
 
-// C# PopupObject: rises 130px/s, parabolic alpha fade (4t(1-t)), fixed scale 0.5
+// Popup: rises 130px/s, parabolic alpha fade (4t(1-t)), fixed scale 0.5
 const RISE_SPEED = 130; // px/s upward (camera world: negative Y = up)
 const TEXT_SCALE = 0.5;
 
@@ -64,7 +64,7 @@ class PopupText {
     // Rise upward in camera-world coords (Y negative = up)
     this._text.y -= RISE_SPEED * dt;
 
-    // Parabolic alpha: fades in then out, peaks at t=0.5 (C# formula: 4t(1-t))
+    // Parabolic alpha: fades in then out, peaks at t=0.5 (4t(1-t))
     this._text.alpha = 4 * t * (1 - t);
   }
 

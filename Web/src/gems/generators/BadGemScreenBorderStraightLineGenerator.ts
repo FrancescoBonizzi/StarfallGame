@@ -5,12 +5,12 @@ import BadGem from "../BadGem.ts";
 import { createBadGem } from "../GemFactory.ts";
 import IBadGemBatchGenerator from "./IBadGemBatchGenerator.ts";
 
-// Game height for C# → TS Y conversion (tsWorldY = csharpY - GAME_H)
+// Game height, to convert a screen Y (0 = top) to a world Y (0 = bottom): worldY = screenY - GAME_H
 const GAME_H = 480;
 
-// C# positions: y=50 (near top) and y=VirtualHeight-80=400 (near bottom)
-const CS_Y_TOP = 50;
-const CS_Y_BOTTOM = 400;
+// Screen positions: 50px from the top and 80px from the bottom
+const SCREEN_Y_TOP = 50;
+const SCREEN_Y_BOTTOM = 400;
 
 class BadGemScreenBorderStraightLineGenerator implements IBadGemBatchGenerator {
   private readonly _camera: Camera;
@@ -28,14 +28,14 @@ class BadGemScreenBorderStraightLineGenerator implements IBadGemBatchGenerator {
       createBadGem(
         this._camera,
         this._assets,
-        new Point(startX + 100, CS_Y_TOP - GAME_H), // y = -430
+        new Point(startX + 100, SCREEN_Y_TOP - GAME_H), // y = -430
         2,
         gemVelocityX,
       ),
       createBadGem(
         this._camera,
         this._assets,
-        new Point(startX + 100, CS_Y_BOTTOM - GAME_H), // y = -80
+        new Point(startX + 100, SCREEN_Y_BOTTOM - GAME_H), // y = -80
         2,
         gemVelocityX,
       ),

@@ -4,7 +4,6 @@ import ParticleSystem from "./ParticleSystem.ts";
 
 /**
  * Particle trail emitted behind the player while running/jumping.
- * Parameters translated 1:1 from CSharp/Starfall/Players/CometParticleSystem.cs.
  */
 class CometParticleSystem extends ParticleSystem {
   constructor(assets: StarfallAssets, camera: Camera) {

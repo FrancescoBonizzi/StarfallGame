@@ -15,17 +15,17 @@ import PlayerAnimations from "./PlayerAnimations.ts";
 import IPlayerStateContext from "./states/IPlayerStateContext.ts";
 import StatesManager from "./states/StatesManager.ts";
 
-// Initial horizontal speed in game units/second (from C# Player._xMoveSpeed)
+// Initial horizontal speed in game units/second
 const INITIAL_X_SPEED = 94;
 
-// Speed increase per difficulty step (C# Player.IncreaseMovementSpeed)
+// Speed increase per difficulty step
 const X_SPEED_INCREASE = 38;
 
 // Visual gap: sprite feet sit this many units above Y=0 (absolute screen bottom).
 // In camera-world coords: Y=0 = screen bottom, Y negative = up.
 const GROUND_PAD = 25;
 
-// Collision hitbox insets from sprite top-left (from C# RunningState / JumpingState)
+// Collision hitbox insets from sprite top-left
 const RUN_HITBOX = { x: 45, y: 38, w: 75, h: 80 } as const;
 const JUMP_HITBOX = { x: 30, y: 38, w: 50, h: 90 } as const;
 
@@ -33,10 +33,10 @@ const JUMP_HITBOX = { x: 30, y: 38, w: 50, h: 90 } as const;
 // (safety net — normal death comes from BadGem collision in Fase 6)
 const DEATH_Y_THRESHOLD = 60;
 
-// Starting jump tokens (from C# StarfallGame: new JumpGemBar(..., startingJumps: 4))
+// Starting jump tokens
 const STARTING_JUMPS = 4;
 
-// Max altitude range for ground glow alpha fade (from C# Player.Update groundGlowAlpha)
+// Max altitude range for ground glow alpha fade
 const GLOW_FADE_ALTITUDE = 375;
 
 // Fade duration for death animation last frame (ms)
@@ -107,7 +107,7 @@ class Player implements IHasCollisionRectangle, IPlayerStateContext {
 
     this._cometSystem = new CometParticleSystem(assets, camera);
 
-    // Mirror C# Player constructor: trigger initial jump to start airborne
+    // Trigger initial jump to start airborne
     this.statesManager.handleJump();
 
     this.syncSpritePositions();
@@ -192,7 +192,6 @@ class Player implements IHasCollisionRectangle, IPlayerStateContext {
     if (this._isDead) return;
 
     // Capture the old sprite position before switching to the larger death frame.
-    // C# set DrawingInfos.Origin = center of previous frame before switching animation.
     const oldW = this._currentAnimation.width;
     const oldH = this._currentAnimation.height;
     this._deathSpriteX = this._position.x;
@@ -203,7 +202,7 @@ class Player implements IHasCollisionRectangle, IPlayerStateContext {
     this.setCurrentAnimation(this._animations.death);
     this._animations.death.loop = false;
 
-    // Pin death animation at the old frame's center (matches C# Origin = previousFrame.Center)
+    // Pin death animation at the old frame's center
     this._animations.death.pivot.set(oldW / 2, oldH / 2);
 
     // When the death animation finishes, start fading out the last frame

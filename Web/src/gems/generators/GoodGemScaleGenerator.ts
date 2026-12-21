@@ -7,13 +7,13 @@ import { createGoodGem } from "../GemFactory.ts";
 import GoodGem from "../GoodGem.ts";
 import IGoodGemBatchGenerator from "./IGoodGemBatchGenerator.ts";
 
-// Game height used for C# → TS Y conversion (tsWorldY = csharpY - GAME_H)
+// Game height, to convert a screen Y (0 = top) to a world Y (0 = bottom): worldY = screenY - GAME_H
 const GAME_H = 480;
 
-// C# starting Y for the diagonal (C# y=70)
-const CS_Y_START = 70;
+// Starting screen Y for the diagonal
+const SCREEN_Y_START = 70;
 
-// Number of gems in the staircase (matches C# for loop i < 8)
+// Number of gems in the staircase
 const GEM_COUNT = 8;
 
 class GoodGemScaleGenerator implements IGoodGemBatchGenerator {
@@ -34,13 +34,13 @@ class GoodGemScaleGenerator implements IGoodGemBatchGenerator {
   generateGems(gemVelocityX: number): GoodGem[] {
     const baseX = this._camera.x + this._camera.width + 31;
     let x = baseX;
-    let y = CS_Y_START - GAME_H; // -410
+    let y = SCREEN_Y_START - GAME_H; // -410
 
     const gems: GoodGem[] = [];
 
     for (let i = 0; i < GEM_COUNT; i++) {
       x += 200;
-      // Per-gem random xSpeed (C#: Numbers.RandomBetween(0.5f, 1f) per frame → 30-60/sec at 60fps)
+      // Per-gem random xSpeed (30-60 units/sec)
       const perGemXSpeed = gemVelocityX - Numbers.randomBetween(30, 60);
       gems.push(
         createGoodGem(
@@ -52,7 +52,7 @@ class GoodGemScaleGenerator implements IGoodGemBatchGenerator {
           perGemXSpeed,
         ),
       );
-      y += 30; // step toward ground (same sign as C# since Y increases toward ground)
+      y += 30; // step toward ground (Y increases toward ground)
     }
 
     return gems;
